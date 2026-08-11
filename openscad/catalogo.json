@@ -1,83 +1,352 @@
 {
-  "nombre": "Sistema Modular de Soporte para PCB",
-  "version": "1.0.0",
-  "descripcion": "Sistema modular de 3 capas con interfaz dovetail universal para sujeción de PCBs en mesa de trabajo",
-  "piezas": [
+  "version": "2.0",
+  "interfaz": {
+    "tipo": "dovetail",
+    "base_mm": 20,
+    "top_mm": 14,
+    "alto_mm": 8,
+    "largo_mm": 40,
+    "tolerancia_mm": 0.3,
+    "tornillo": "M4"
+  },
+  "piezas": {
+    "capa1": [
+      {
+        "id": "morsa_pcb",
+        "nombre": "Morsa PCB",
+        "archivo": "capa1/morsa_pcb.scad",
+        "descripcion": "Morsa ajustable para sujetar PCBs por los bordes laterales",
+        "parametros": {
+          "apertura": { "default": 60, "min": 20, "max": 100, "unidad": "mm", "descripcion": "Distancia entre mordazas" }
+        },
+        "peso_estimado_g": 45,
+        "bounding_box_mm": [120, 16, 25]
+      }
+    ],
+    "capa2": [
+      {
+        "id": "soporte_90",
+        "nombre": "Soporte 90°",
+        "archivo": "capa2/soporte_90.scad",
+        "descripcion": "Soporte en L a 90 grados con gusset de refuerzo",
+        "parametros": {
+          "brazo_vertical_largo": { "default": 80, "min": 40, "max": 150, "unidad": "mm" },
+          "brazo_horizontal_largo": { "default": 60, "min": 30, "max": 120, "unidad": "mm" }
+        },
+        "peso_estimado_g": 35,
+        "bounding_box_mm": [60, 25, 80]
+      },
+      {
+        "id": "brazo_recto",
+        "nombre": "Brazo Recto",
+        "archivo": "capa2/brazo_recto.scad",
+        "descripcion": "Barra recta simple de largo ajustable. El más versátil.",
+        "parametros": {
+          "largo": { "default": 100, "min": 40, "max": 200, "unidad": "mm" }
+        },
+        "peso_estimado_g": 25,
+        "bounding_box_mm": [25, 15, 100]
+      },
+      {
+        "id": "brazo_articulado",
+        "nombre": "Brazo Articulado",
+        "archivo": "capa2/brazo_articulado.scad",
+        "descripcion": "Dos segmentos con bisagra que permite ajustar ángulo de 0 a 180°",
+        "parametros": {
+          "largo_segmento": { "default": 60, "min": 30, "max": 100, "unidad": "mm" },
+          "angulo": { "default": 90, "min": 0, "max": 180, "unidad": "grados" }
+        },
+        "peso_estimado_g": 40,
+        "bounding_box_mm": [25, 15, 120]
+      },
+      {
+        "id": "brazo_telescopico",
+        "nombre": "Brazo Telescópico",
+        "archivo": "capa2/brazo_telescopico.scad",
+        "descripcion": "Dos tubos encajados con collar de fijación. Largo ajustable.",
+        "parametros": {
+          "largo_min": { "default": 80, "min": 60, "max": 100, "unidad": "mm" },
+          "largo_max": { "default": 150, "min": 120, "max": 200, "unidad": "mm" }
+        },
+        "peso_estimado_g": 50,
+        "bounding_box_mm": [25, 25, 150]
+      },
+      {
+        "id": "brazo_flexible",
+        "nombre": "Brazo Flexible",
+        "archivo": "capa2/brazo_flexible.scad",
+        "descripcion": "Segmentos esféricos encadenados tipo lámpara. Posicionable a mano.",
+        "parametros": {
+          "num_esferas": { "default": 8, "min": 4, "max": 12, "unidad": "unidades" },
+          "diametro_esfera": { "default": 12, "min": 8, "max": 16, "unidad": "mm" }
+        },
+        "peso_estimado_g": 30,
+        "bounding_box_mm": [12, 12, 120]
+      },
+      {
+        "id": "soporte_45",
+        "nombre": "Soporte 45°",
+        "archivo": "capa2/soporte_45.scad",
+        "descripcion": "Soporte angular a 45 grados con gusset de refuerzo",
+        "parametros": {
+          "largo_brazo": { "default": 70, "min": 40, "max": 120, "unidad": "mm" }
+        },
+        "peso_estimado_g": 30,
+        "bounding_box_mm": [70, 25, 70]
+      },
+      {
+        "id": "soporte_120",
+        "nombre": "Soporte 120°",
+        "archivo": "capa2/soporte_120.scad",
+        "descripcion": "Soporte angular a 120 grados (obtuso) con gusset",
+        "parametros": {
+          "largo_brazo": { "default": 70, "min": 40, "max": 120, "unidad": "mm" }
+        },
+        "peso_estimado_g": 30,
+        "bounding_box_mm": [70, 25, 70]
+      },
+      {
+        "id": "soporte_T",
+        "nombre": "Soporte T (doble)",
+        "archivo": "capa2/soporte_T.scad",
+        "descripcion": "Forma de T: monta 2 cosas de capa 1 en un solo punto",
+        "parametros": {
+          "ancho_horizontal": { "default": 100, "min": 60, "max": 160, "unidad": "mm" },
+          "largo_vertical": { "default": 60, "min": 30, "max": 100, "unidad": "mm" }
+        },
+        "peso_estimado_g": 45,
+        "bounding_box_mm": [100, 25, 60]
+      },
+      {
+        "id": "rotula",
+        "nombre": "Rótula (Ball Joint)",
+        "archivo": "capa2/rotula.scad",
+        "descripcion": "Rótula esférica que permite orientar en cualquier dirección. Compacta.",
+        "parametros": {
+          "diametro_esfera": { "default": 20, "min": 15, "max": 30, "unidad": "mm" }
+        },
+        "peso_estimado_g": 20,
+        "bounding_box_mm": [30, 30, 30]
+      },
+      {
+        "id": "extension_corta",
+        "nombre": "Extensión/Spacer",
+        "archivo": "capa2/extension_corta.scad",
+        "descripcion": "Adaptador corto macho-hembra de 20mm. Para elevar o acoplar.",
+        "parametros": {
+          "alto": { "default": 20, "min": 10, "max": 40, "unidad": "mm" }
+        },
+        "peso_estimado_g": 10,
+        "bounding_box_mm": [28, 40, 20]
+      },
+      {
+        "id": "brazo_offset",
+        "nombre": "Brazo Offset (Z)",
+        "archivo": "capa2/brazo_offset.scad",
+        "descripcion": "Forma de Z/S para desplazar lateralmente 40mm cuando no alinea.",
+        "parametros": {
+          "offset": { "default": 40, "min": 20, "max": 80, "unidad": "mm" },
+          "alto": { "default": 60, "min": 30, "max": 100, "unidad": "mm" }
+        },
+        "peso_estimado_g": 30,
+        "bounding_box_mm": [40, 25, 60]
+      },
+      {
+        "id": "brazo_curvo",
+        "nombre": "Brazo Curvo",
+        "archivo": "capa2/brazo_curvo.scad",
+        "descripcion": "Arco de 90° con curva suave. Más elegante que el ángulo recto.",
+        "parametros": {
+          "radio": { "default": 50, "min": 30, "max": 80, "unidad": "mm" }
+        },
+        "peso_estimado_g": 35,
+        "bounding_box_mm": [50, 25, 50]
+      },
+      {
+        "id": "multi_mount",
+        "nombre": "Multi-Mount (triple)",
+        "archivo": "capa2/multi_mount.scad",
+        "descripcion": "Placa con 3 puntos de montaje para capa 1. Para setups complejos.",
+        "parametros": {
+          "separacion": { "default": 50, "min": 40, "max": 70, "unidad": "mm" },
+          "num_puntos": { "default": 3, "min": 2, "max": 4, "unidad": "unidades" }
+        },
+        "peso_estimado_g": 55,
+        "bounding_box_mm": [150, 40, 20]
+      }
+    ],
+    "capa3": [
+      {
+        "id": "clamp_mesa",
+        "nombre": "Clamp de Mesa",
+        "archivo": "capa3/clamp_mesa.scad",
+        "descripcion": "Mordaza tipo C para borde de escritorio de madera",
+        "parametros": {
+          "espesor_mesa": { "default": 25, "min": 18, "max": 35, "unidad": "mm" }
+        },
+        "peso_estimado_g": 60,
+        "bounding_box_mm": [40, 50, 70]
+      },
+      {
+        "id": "ventosa",
+        "nombre": "Ventosa",
+        "archivo": "capa3/ventosa.scad",
+        "descripcion": "Base para ventosa de 50mm. Para superficies lisas (vidrio, metal).",
+        "parametros": {
+          "diametro_ventosa": { "default": 50, "min": 30, "max": 70, "unidad": "mm" }
+        },
+        "peso_estimado_g": 25,
+        "bounding_box_mm": [60, 60, 25]
+      },
+      {
+        "id": "base_pesada",
+        "nombre": "Base Pesada",
+        "archivo": "capa3/base_pesada.scad",
+        "descripcion": "Base con cavidad para rellenar con peso muerto (arena/monedas).",
+        "parametros": {
+          "lado": { "default": 80, "min": 60, "max": 120, "unidad": "mm" },
+          "alto": { "default": 20, "min": 15, "max": 30, "unidad": "mm" }
+        },
+        "peso_estimado_g": 70,
+        "bounding_box_mm": [80, 80, 20]
+      },
+      {
+        "id": "tripode_mount",
+        "nombre": "Adaptador Trípode",
+        "archivo": "capa3/tripode_mount.scad",
+        "descripcion": "Rosca 1/4\"-20 estándar para montar en cualquier trípode de foto.",
+        "parametros": {},
+        "peso_estimado_g": 15,
+        "bounding_box_mm": [40, 40, 15]
+      },
+      {
+        "id": "pared",
+        "nombre": "Montaje Pared",
+        "archivo": "capa3/pared.scad",
+        "descripcion": "Placa con 4 agujeros para tarugos. Atornillar a pared.",
+        "parametros": {
+          "separacion_h": { "default": 60, "min": 40, "max": 80, "unidad": "mm" },
+          "separacion_v": { "default": 40, "min": 30, "max": 60, "unidad": "mm" }
+        },
+        "peso_estimado_g": 25,
+        "bounding_box_mm": [80, 8, 60]
+      },
+      {
+        "id": "techo",
+        "nombre": "Montaje Techo",
+        "archivo": "capa3/techo.scad",
+        "descripcion": "Placa para techo. Dovetail invertido (apunta abajo) para colgar cosas.",
+        "parametros": {},
+        "peso_estimado_g": 20,
+        "bounding_box_mm": [60, 60, 8]
+      },
+      {
+        "id": "magnetico",
+        "nombre": "Base Magnética",
+        "archivo": "capa3/magnetico.scad",
+        "descripcion": "4 cavidades para imanes de neodimio 10x3mm. Para superficies metálicas.",
+        "parametros": {
+          "num_imanes": { "default": 4, "min": 2, "max": 6, "unidad": "unidades" }
+        },
+        "peso_estimado_g": 15,
+        "bounding_box_mm": [50, 50, 10]
+      },
+      {
+        "id": "riel_din",
+        "nombre": "Clip Riel DIN",
+        "archivo": "capa3/riel_din.scad",
+        "descripcion": "Snap-fit para riel DIN 35mm. Para montar dentro de tableros eléctricos.",
+        "parametros": {},
+        "peso_estimado_g": 12,
+        "bounding_box_mm": [45, 40, 20]
+      },
+      {
+        "id": "pinza_mesa",
+        "nombre": "Pinza de Mesa",
+        "archivo": "capa3/pinza_mesa.scad",
+        "descripcion": "Pinza tipo resorte para bordes finos (5-20mm). Como una pinza de ropa XL.",
+        "parametros": {
+          "apertura_max": { "default": 20, "min": 5, "max": 30, "unidad": "mm" }
+        },
+        "peso_estimado_g": 20,
+        "bounding_box_mm": [30, 40, 60]
+      },
+      {
+        "id": "clamp_cano",
+        "nombre": "Clamp para Caño/Tubo",
+        "archivo": "capa3/clamp_caño.scad",
+        "descripcion": "Abrazadera para caños/tubos/barras. Diámetro ajustable.",
+        "parametros": {
+          "diametro_cano": { "default": 25, "min": 15, "max": 50, "unidad": "mm" }
+        },
+        "peso_estimado_g": 25,
+        "bounding_box_mm": [50, 40, 35]
+      },
+      {
+        "id": "base_tornillo",
+        "nombre": "Base Tornillo Simple",
+        "archivo": "capa3/base_tornillo.scad",
+        "descripcion": "Placa minimalista con un agujero para atornillar a cualquier cosa.",
+        "parametros": {},
+        "peso_estimado_g": 12,
+        "bounding_box_mm": [50, 50, 8]
+      },
+      {
+        "id": "clamp_monitor",
+        "nombre": "Clamp de Monitor",
+        "archivo": "capa3/clamp_monitor.scad",
+        "descripcion": "Clamp para la parte superior del monitor/laptop. Para cámaras/luces.",
+        "parametros": {
+          "labio": { "default": 10, "min": 5, "max": 15, "unidad": "mm" }
+        },
+        "peso_estimado_g": 30,
+        "bounding_box_mm": [80, 25, 35]
+      },
+      {
+        "id": "base_adhesiva",
+        "nombre": "Base Adhesiva (3M VHB)",
+        "archivo": "capa3/base_adhesiva.scad",
+        "descripcion": "Placa lisa para pegarle cinta doble faz. Cuando nada más funciona.",
+        "parametros": {
+          "lado": { "default": 60, "min": 40, "max": 80, "unidad": "mm" }
+        },
+        "peso_estimado_g": 10,
+        "bounding_box_mm": [60, 60, 4]
+      }
+    ]
+  },
+  "presets": [
     {
-      "id": "interfaz_dovetail",
-      "nombre": "Interfaz Dovetail (Cola de Milano)",
-      "capa": "lib",
-      "archivo": "lib/interfaz_dovetail.scad",
-      "descripcion": "Módulo de interfaz universal tipo cola de milano con fijación por tornillo M4. Provee los módulos dovetail_male(), dovetail_female() y knob_m4().",
-      "parametros": [
-        {"nombre": "dt_base", "default": 20, "min": 15, "max": 30, "unidad": "mm", "descripcion": "Base inferior del trapecio"},
-        {"nombre": "dt_top", "default": 14, "min": 10, "max": 25, "unidad": "mm", "descripcion": "Base superior del trapecio"},
-        {"nombre": "dt_height", "default": 8, "min": 5, "max": 12, "unidad": "mm", "descripcion": "Altura del perfil trapezoidal"},
-        {"nombre": "dt_length", "default": 40, "min": 25, "max": 60, "unidad": "mm", "descripcion": "Largo del rail"},
-        {"nombre": "dt_tol", "default": 0.3, "min": 0.1, "max": 0.5, "unidad": "mm", "descripcion": "Tolerancia de ajuste por lado"}
-      ]
+      "id": "setup_soldadura",
+      "nombre": "Setup Soldadura",
+      "descripcion": "Morsa PCB + soporte 90° + clamp mesa. Lo básico para soldar.",
+      "capa1": "morsa_pcb",
+      "capa2": "soporte_90",
+      "capa3": "clamp_mesa"
     },
     {
-      "id": "morsa_pcb",
-      "nombre": "Morsa para PCB",
-      "capa": "capa1",
-      "archivo": "capa1/morsa_pcb.scad",
-      "descripcion": "Morsa ajustable que sujeta el PCB por los bordes laterales. Riel con guía T y mordazas deslizantes con dientes de agarre. Conexión dovetail macho en la base.",
-      "parametros": [
-        {"nombre": "apertura", "default": 60, "min": 20, "max": 100, "unidad": "mm", "descripcion": "Distancia entre caras internas de las mordazas"},
-        {"nombre": "mordaza_alto", "default": 15, "min": 10, "max": 25, "unidad": "mm", "descripcion": "Altura de grip de la mordaza"},
-        {"nombre": "mordaza_grosor", "default": 8, "min": 6, "max": 12, "unidad": "mm", "descripcion": "Espesor de cada mordaza"},
-        {"nombre": "riel_largo", "default": 120, "min": 80, "max": 160, "unidad": "mm", "descripcion": "Largo total del riel"}
-      ]
+      "id": "camara_monitor",
+      "nombre": "Cámara en Monitor",
+      "descripcion": "Para montar una cámara USB arriba del monitor.",
+      "capa1": "morsa_pcb",
+      "capa2": "extension_corta",
+      "capa3": "clamp_monitor"
     },
     {
-      "id": "soporte_90",
-      "nombre": "Soporte en L 90°",
-      "capa": "capa2",
-      "archivo": "capa2/soporte_90.scad",
-      "descripcion": "Soporte en L que conecta la morsa PCB con el clamp de mesa. Dovetail hembra arriba, dovetail macho abajo. Gusset triangular para rigidez.",
-      "parametros": [
-        {"nombre": "brazo_vertical_largo", "default": 80, "min": 50, "max": 120, "unidad": "mm", "descripcion": "Largo del brazo vertical"},
-        {"nombre": "brazo_horizontal_largo", "default": 60, "min": 40, "max": 100, "unidad": "mm", "descripcion": "Largo del brazo horizontal"},
-        {"nombre": "seccion_ancho", "default": 25, "min": 20, "max": 35, "unidad": "mm", "descripcion": "Ancho de la sección rectangular"},
-        {"nombre": "seccion_espesor", "default": 15, "min": 10, "max": 20, "unidad": "mm", "descripcion": "Espesor de la sección rectangular"},
-        {"nombre": "gusset_tamano", "default": 20, "min": 15, "max": 30, "unidad": "mm", "descripcion": "Tamaño del refuerzo triangular"}
-      ]
+      "id": "proyector_techo",
+      "nombre": "Proyector Techo",
+      "descripcion": "Proyector colgado del techo con brazo articulado.",
+      "capa1": "morsa_pcb",
+      "capa2": "brazo_articulado",
+      "capa3": "techo"
     },
     {
-      "id": "clamp_mesa",
-      "nombre": "Clamp de Mesa",
-      "capa": "capa3",
-      "archivo": "capa3/clamp_mesa.scad",
-      "descripcion": "Mordaza tipo C para borde de escritorio. Pad superior amplio para no marcar, tornillo M6 con knob imprimible. Dovetail female en superficie superior.",
-      "parametros": [
-        {"nombre": "espesor_mesa", "default": 25, "min": 18, "max": 35, "unidad": "mm", "descripcion": "Espesor de la mesa a sujetar"},
-        {"nombre": "apertura_max", "default": 35, "min": 25, "max": 50, "unidad": "mm", "descripcion": "Apertura máxima del clamp"},
-        {"nombre": "garganta", "default": 50, "min": 30, "max": 80, "unidad": "mm", "descripcion": "Profundidad hacia adentro de la mesa"},
-        {"nombre": "pared", "default": 6, "min": 4, "max": 10, "unidad": "mm", "descripcion": "Espesor mínimo de paredes"}
-      ]
+      "id": "sensor_magnetico",
+      "nombre": "Sensor en Metal",
+      "descripcion": "Sensor/placa montado con rótula en superficie metálica.",
+      "capa1": "morsa_pcb",
+      "capa2": "rotula",
+      "capa3": "magnetico"
     }
-  ],
-  "ensambles": [
-    {
-      "id": "ensamble_completo",
-      "nombre": "Ensamble Completo 3 Capas",
-      "archivo": "ensamble.scad",
-      "descripcion": "Visualización del sistema completo con las 3 capas conectadas"
-    },
-    {
-      "id": "cama_impresion",
-      "nombre": "Layout Cama de Impresión",
-      "archivo": "cama_impresion.scad",
-      "descripcion": "Disposición de piezas para impresión 3D en cama Ender 3 (220x220mm)"
-    }
-  ],
-  "impresion_3d": {
-    "cama_recomendada": "220x220mm (Ender 3)",
-    "material": "PLA o PETG",
-    "capa": "0.2mm",
-    "relleno": "20-30%",
-    "soportes": "Mínimos (diseñado para impresión sin soportes en orientación correcta)",
-    "notas": "Imprimir soporte_90 acostado para evitar soportes en el gusset"
-  }
+  ]
 }

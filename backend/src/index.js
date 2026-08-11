@@ -7,6 +7,7 @@ const config = require('./config');
 const catalogoRoutes = require('./routes/catalogo');
 const ensambleRoutes = require('./routes/ensambles');
 const camaRoutes = require('./routes/cama');
+const exportRoutes = require('./routes/export');
 const iaRoutes = require('./routes/ia');
 
 const app = express();
@@ -23,6 +24,7 @@ app.use('/output', express.static(config.outputDir));
 app.use('/api/catalogo', catalogoRoutes);
 app.use('/api/ensamble', ensambleRoutes);
 app.use('/api/cama', camaRoutes);
+app.use('/api/export', exportRoutes);
 app.use('/api/ia', iaRoutes);
 
 // Health check

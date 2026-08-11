@@ -4,7 +4,7 @@ const path = require('path');
 const fs = require('fs');
 const router = express.Router();
 const config = require('../config');
-const iaService = require('../services/ia');
+const { getIAStrategy, AVAILABLE_PROVIDERS } = require('../services/ia');
 const openscadService = require('../services/openscad');
 
 // Configurar multer para upload de imagenes
@@ -35,6 +35,23 @@ const upload = multer({
   limits: { fileSize: 10 * 1024 * 1024 },
 });
 
+// GET /api/ia/providers - Lista providers disponibles
+router.get('/providers', (req, res) => {
+  try {
+    const strategy = getIAStrategy();
+    res.json({
+      current: strategy.getName(),
+      available: AVAILABLE_PROVIDERS,
+    });
+  } catch (err) {
+    res.json({
+      current: null,
+      available: AVAILABLE_PROVIDERS,
+      error: err.message,
+    });
+  }
+});
+
 // POST /api/ia/generar - recibe imagen + descripcion, genera pieza custom
 router.post('/generar', upload.single('imagen'), async (req, res, next) => {
   try {
@@ -45,14 +62,26 @@ router.post('/generar', upload.single('imagen'), async (req, res, next) => {
     const descripcion = req.body.descripcion || '';
     const imagePath = req.file.path;
 
-    // Llamar al servicio de IA
-    const resultado = await iaService.generarPiezaCustom(imagePath, descripcion);
+    // Obtener strategy de IA
+    const ia = getIAStrategy();
+    console.log(`[IA] Generando pieza con provider: ${ia.getName()}`);
+
+    // Leer imagen como buffer
+    const imageBuffer = fs.readFileSync(imagePath);
+
+    // Paso 1: Analizar imagen
+    console.log('[IA] Paso 1: Analizando imagen...');
+    const analisis = await ia.analyzeImage(imageBuffer, descripcion);
+
+    // Paso 2: Generar código OpenSCAD
+    console.log('[IA] Paso 2: Generando código OpenSCAD...');
+    const scadCode = await ia.generateSCAD(analisis);
 
     // Guardar el .scad generado
     const timestamp = Date.now();
     const piezaId = `custom_${timestamp}`;
     const scadPath = path.join(config.outputDir, `${piezaId}.scad`);
-    fs.writeFileSync(scadPath, resultado.scadCode);
+    fs.writeFileSync(scadPath, scadCode);
 
     // Intentar generar preview STL
     let stlUrl = null;
@@ -66,10 +95,11 @@ router.post('/generar', upload.single('imagen'), async (req, res, next) => {
 
     res.json({
       id: piezaId,
+      provider: ia.getName(),
       scad_url: `/output/${piezaId}.scad`,
       stl_url: stlUrl,
-      scad_code: resultado.scadCode,
-      analisis: resultado.analisis,
+      scad_code: scadCode,
+      analisis,
     });
   } catch (err) {
     next(err);
