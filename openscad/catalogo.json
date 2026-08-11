@@ -1,0 +1,83 @@
+{
+  "nombre": "Sistema Modular de Soporte para PCB",
+  "version": "1.0.0",
+  "descripcion": "Sistema modular de 3 capas con interfaz dovetail universal para sujeción de PCBs en mesa de trabajo",
+  "piezas": [
+    {
+      "id": "interfaz_dovetail",
+      "nombre": "Interfaz Dovetail (Cola de Milano)",
+      "capa": "lib",
+      "archivo": "lib/interfaz_dovetail.scad",
+      "descripcion": "Módulo de interfaz universal tipo cola de milano con fijación por tornillo M4. Provee los módulos dovetail_male(), dovetail_female() y knob_m4().",
+      "parametros": [
+        {"nombre": "dt_base", "default": 20, "min": 15, "max": 30, "unidad": "mm", "descripcion": "Base inferior del trapecio"},
+        {"nombre": "dt_top", "default": 14, "min": 10, "max": 25, "unidad": "mm", "descripcion": "Base superior del trapecio"},
+        {"nombre": "dt_height", "default": 8, "min": 5, "max": 12, "unidad": "mm", "descripcion": "Altura del perfil trapezoidal"},
+        {"nombre": "dt_length", "default": 40, "min": 25, "max": 60, "unidad": "mm", "descripcion": "Largo del rail"},
+        {"nombre": "dt_tol", "default": 0.3, "min": 0.1, "max": 0.5, "unidad": "mm", "descripcion": "Tolerancia de ajuste por lado"}
+      ]
+    },
+    {
+      "id": "morsa_pcb",
+      "nombre": "Morsa para PCB",
+      "capa": "capa1",
+      "archivo": "capa1/morsa_pcb.scad",
+      "descripcion": "Morsa ajustable que sujeta el PCB por los bordes laterales. Riel con guía T y mordazas deslizantes con dientes de agarre. Conexión dovetail macho en la base.",
+      "parametros": [
+        {"nombre": "apertura", "default": 60, "min": 20, "max": 100, "unidad": "mm", "descripcion": "Distancia entre caras internas de las mordazas"},
+        {"nombre": "mordaza_alto", "default": 15, "min": 10, "max": 25, "unidad": "mm", "descripcion": "Altura de grip de la mordaza"},
+        {"nombre": "mordaza_grosor", "default": 8, "min": 6, "max": 12, "unidad": "mm", "descripcion": "Espesor de cada mordaza"},
+        {"nombre": "riel_largo", "default": 120, "min": 80, "max": 160, "unidad": "mm", "descripcion": "Largo total del riel"}
+      ]
+    },
+    {
+      "id": "soporte_90",
+      "nombre": "Soporte en L 90°",
+      "capa": "capa2",
+      "archivo": "capa2/soporte_90.scad",
+      "descripcion": "Soporte en L que conecta la morsa PCB con el clamp de mesa. Dovetail hembra arriba, dovetail macho abajo. Gusset triangular para rigidez.",
+      "parametros": [
+        {"nombre": "brazo_vertical_largo", "default": 80, "min": 50, "max": 120, "unidad": "mm", "descripcion": "Largo del brazo vertical"},
+        {"nombre": "brazo_horizontal_largo", "default": 60, "min": 40, "max": 100, "unidad": "mm", "descripcion": "Largo del brazo horizontal"},
+        {"nombre": "seccion_ancho", "default": 25, "min": 20, "max": 35, "unidad": "mm", "descripcion": "Ancho de la sección rectangular"},
+        {"nombre": "seccion_espesor", "default": 15, "min": 10, "max": 20, "unidad": "mm", "descripcion": "Espesor de la sección rectangular"},
+        {"nombre": "gusset_tamano", "default": 20, "min": 15, "max": 30, "unidad": "mm", "descripcion": "Tamaño del refuerzo triangular"}
+      ]
+    },
+    {
+      "id": "clamp_mesa",
+      "nombre": "Clamp de Mesa",
+      "capa": "capa3",
+      "archivo": "capa3/clamp_mesa.scad",
+      "descripcion": "Mordaza tipo C para borde de escritorio. Pad superior amplio para no marcar, tornillo M6 con knob imprimible. Dovetail female en superficie superior.",
+      "parametros": [
+        {"nombre": "espesor_mesa", "default": 25, "min": 18, "max": 35, "unidad": "mm", "descripcion": "Espesor de la mesa a sujetar"},
+        {"nombre": "apertura_max", "default": 35, "min": 25, "max": 50, "unidad": "mm", "descripcion": "Apertura máxima del clamp"},
+        {"nombre": "garganta", "default": 50, "min": 30, "max": 80, "unidad": "mm", "descripcion": "Profundidad hacia adentro de la mesa"},
+        {"nombre": "pared", "default": 6, "min": 4, "max": 10, "unidad": "mm", "descripcion": "Espesor mínimo de paredes"}
+      ]
+    }
+  ],
+  "ensambles": [
+    {
+      "id": "ensamble_completo",
+      "nombre": "Ensamble Completo 3 Capas",
+      "archivo": "ensamble.scad",
+      "descripcion": "Visualización del sistema completo con las 3 capas conectadas"
+    },
+    {
+      "id": "cama_impresion",
+      "nombre": "Layout Cama de Impresión",
+      "archivo": "cama_impresion.scad",
+      "descripcion": "Disposición de piezas para impresión 3D en cama Ender 3 (220x220mm)"
+    }
+  ],
+  "impresion_3d": {
+    "cama_recomendada": "220x220mm (Ender 3)",
+    "material": "PLA o PETG",
+    "capa": "0.2mm",
+    "relleno": "20-30%",
+    "soportes": "Mínimos (diseñado para impresión sin soportes en orientación correcta)",
+    "notas": "Imprimir soporte_90 acostado para evitar soportes en el gusset"
+  }
+}
